@@ -1,22 +1,78 @@
 version: v0.4
-title: "SnakeInBox.coil_upper_bound (Zémor 1997)"
-description: "Lean 4 formalization by Gemini Neon of Zémor's 1997 upper bound on the coil-in-the-box problem: for every n >= 2, LongestCoilInTheBox n <= 1 + 2^(n-1) * (6n) / (6n + sqrt(n)/(6*sqrt(6)) - 7)."
-authors:
-  - name: "洪浩淼 (Hong Haomiao)"
-    github: "dumbjack"
-    email: "281856524+dumbjack@users.noreply.github.com"
+project:
+  name: SnakeInBox.coil_upper_bound (Zémor 1997)
+  description: 'Lean 4 formalization by Gemini Neon of Zémor''s 1997 upper bound on
+    the coil-in-the-box problem: for every n >= 2, LongestCoilInTheBox n <= 1 + 2^(n-1)
+    * (6n) / (6n + sqrt(n)/(6*sqrt(6)) - 7).'
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C35
+sources:
+- title: An upper bound on the size of the snake-in-the-box
+  authors:
+  - Gilles Zémor
+  location: Combinatorica 17 (1997), 287–298
+  type: paper
+  relationship: formalizes
+  note: G. Zémor, An upper bound on the size of the snake-in-the-box, Combinatorica
+    17 (1997), 287-298.
+- title: Linear Programming Upper Bounds for the Coil-in-the-Box Problem
+  authors:
+  - Kevin M. Byrnes
+  - Eric T. Harley
+  - Florin Spinu
+  location: https://arxiv.org/abs/2610.36461
+  type: paper
+  relationship: background
+  note: K. M. Byrnes, E. T. Harley, F. Spinu, Linear Programming Upper Bounds for
+    the Coil-in-the-Box Problem, arXiv:2610.36461 (2026).
+- title: google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/SnakeInTheBox.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/SnakeInTheBox.lean
+  type: other
+  relationship: adapts
+  note: Source of the target statement SnakeInBox.coil_upper_bound.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/SnakeInTheBox.lean
+  relationship: adapts
+  note: Adapted the statement of SnakeInBox.coil_upper_bound for the standalone challenge.
+status:
+  scope: 'Lean 4 formalization by Gemini Neon of Zémor''s 1997 upper bound on the
+    coil-in-the-box problem: for every n >= 2, LongestCoilInTheBox n <= 1 + 2^(n-1)
+    * (6n) / (6n + sqrt(n)/(6*sqrt(6)) - 7).'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
 automation:
-  assisted: true
-  tools:
-    - "Gemini Neon"
-source:
-  repository: "https://github.com/google-deepmind/formal-conjectures"
-  path: "FormalConjectures/Wikipedia/SnakeInTheBox.lean"
-  theorem: "SnakeInBox.coil_upper_bound"
-references:
-  - "G. Zémor, An upper bound on the size of the snake-in-the-box, Combinatorica 17 (1997), 287-298."
-  - "K. M. Byrnes, E. T. Harley, F. Spinu, Linear Programming Upper Bounds for the Coil-in-the-Box Problem, arXiv:2610.36461 (2026)."
-toolchain:
-  lean: "leanprover/lean4:v4.36.0"
-  mathlib_rev: "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
-license: "Apache-2.0"
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, axiom checks, and pp.all statement
+      parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Local Lean build and axiom checks passed. The printed target types agree
+    between Challenge and Solution. No independent human review is claimed.
+alignment:
+  namespace: SnakeInBox
+  statements:
+  - name: coil_upper_bound
+    status: exact
+    note: Target declaration checked against FormalConjectures/Wikipedia/SnakeInTheBox.lean.
