@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SnakeInBox.coil_upper_bound"
+  ],
+  "enable_nanoda": false
+}
